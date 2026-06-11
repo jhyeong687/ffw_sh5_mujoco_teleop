@@ -1,0 +1,71 @@
+<mujoco model="ffw_sh5 lab teleop scene">
+  <include file="ffw_sh5.xml"/>
+
+  <statistic center="0.45 0 0.55" extent="1.5"/>
+
+  <visual>
+    <headlight diffuse="0.55 0.55 0.52" ambient="0.26 0.26 0.28" specular="0.15 0.15 0.15"/>
+    <rgba haze="0.12 0.16 0.2 1"/>
+    <global azimuth="135" elevation="-18"/>
+    <quality shadowsize="4096"/>
+  </visual>
+
+  <asset>
+    <texture type="skybox" builtin="gradient" rgb1="0.45 0.53 0.62" rgb2="0.04 0.05 0.07" width="512" height="3072"/>
+    <texture type="2d" name="lab_floor_tex" builtin="checker" mark="edge" rgb1="0.23 0.25 0.27" rgb2="0.17 0.19 0.21"
+      markrgb="0.55 0.58 0.62" width="320" height="320"/>
+    <texture type="2d" name="desk_wood_tex" builtin="flat" rgb1="0.5 0.35 0.22" rgb2="0.5 0.35 0.22" width="16" height="16"/>
+    <material name="lab_floor" texture="lab_floor_tex" texuniform="true" texrepeat="8 8" reflectance="0.12"/>
+    <material name="desk_wood" texture="desk_wood_tex" rgba="0.55 0.38 0.23 1" reflectance="0.08"/>
+    <material name="dark_metal" rgba="0.09 0.1 0.11 1" reflectance="0.25"/>
+    <material name="soft_blue" rgba="0.13 0.32 0.58 1"/>
+    <material name="soft_red" rgba="0.7 0.16 0.12 1"/>
+    <material name="soft_green" rgba="0.22 0.52 0.28 1"/>
+    <material name="soft_yellow" rgba="0.86 0.66 0.18 1"/>
+    <material name="ceramic_white" rgba="0.88 0.86 0.8 1" reflectance="0.18"/>
+  </asset>
+
+  <worldbody>
+    <light name="key_light" pos="0.2 -1.2 2.6" dir="-0.1 0.7 -1" diffuse="0.8 0.78 0.72" directional="true"/>
+    <light name="fill_light" pos="-1.4 1.0 1.6" dir="0.8 -0.5 -1" diffuse="0.28 0.34 0.45"/>
+    <geom name="floor" size="0 0 0.05" type="plane" material="lab_floor"/>
+
+    <body name="desk" pos="0.72 0 0.38">
+      <geom name="desk_top" type="box" size="0.42 0.58 0.035" material="desk_wood" friction="1.0 0.02 0.001"/>
+      <geom name="desk_leg_fl" type="box" pos="0.34 0.48 -0.205" size="0.025 0.025 0.205" material="dark_metal"/>
+      <geom name="desk_leg_fr" type="box" pos="0.34 -0.48 -0.205" size="0.025 0.025 0.205" material="dark_metal"/>
+      <geom name="desk_leg_bl" type="box" pos="-0.34 0.48 -0.205" size="0.025 0.025 0.205" material="dark_metal"/>
+      <geom name="desk_leg_br" type="box" pos="-0.34 -0.48 -0.205" size="0.025 0.025 0.205" material="dark_metal"/>
+    </body>
+
+    <body name="cube_object_blue" pos="0.58 0.0 0.455">
+      <freejoint name="cube_object_blue_free"/>
+      <geom name="cube_object_blue_geom" type="box" size="0.035 0.035 0.035" material="soft_blue" mass="0.08" friction="1.1 0.02 0.001"/>
+    </body>
+
+    <body name="cylinder_object_green" pos="0.7 -0.18 0.475">
+      <freejoint name="cylinder_object_green_free"/>
+      <geom name="cylinder_object_green_geom" type="cylinder" size="0.035 0.06" material="soft_green" mass="0.08" friction="1.0 0.02 0.001"/>
+    </body>
+
+    <body name="cup_object_white" pos="0.78 0.2 0.485">
+      <freejoint name="cup_object_white_free"/>
+      <geom name="cup_object_white_geom" type="cylinder" size="0.045 0.07" material="ceramic_white" mass="0.09" friction="1.0 0.02 0.001"/>
+      <geom name="cup_object_handle" type="capsule" fromto="0.055 0 -0.015 0.055 0 0.045" size="0.008" material="ceramic_white" mass="0.01"/>
+    </body>
+
+    <body name="house_object_red" pos="0.91 0.0 0.49">
+      <freejoint name="house_object_red_free"/>
+      <geom name="house_object_base" type="box" size="0.05 0.045 0.04" material="soft_red" mass="0.08" friction="1.0 0.02 0.001"/>
+      <geom name="house_object_roof_left" type="box" pos="-0.025 0 0.045" euler="0 0.65 0" size="0.045 0.047 0.012" material="soft_yellow" mass="0.02"/>
+      <geom name="house_object_roof_right" type="box" pos="0.025 0 0.045" euler="0 -0.65 0" size="0.045 0.047 0.012" material="soft_yellow" mass="0.02"/>
+    </body>
+
+    <body name="target_pad" pos="0.48 0.32 0.423">
+      <geom name="target_pad_geom" type="cylinder" size="0.075 0.006" material="soft_yellow" contype="0" conaffinity="0"/>
+    </body>
+
+    <camera name="teleop_overview" pos="1.55 -1.45 1.1" xyaxes="0.69 0.72 0 -0.34 0.33 0.88"/>
+    <camera name="table_closeup" pos="1.05 -0.78 0.82" xyaxes="0.68 0.73 0 -0.42 0.39 0.82"/>
+  </worldbody>
+</mujoco>
